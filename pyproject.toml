@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "binance-bot-assistant"
+version = "0.2.0"
+description = "LangGraph 6-agent coding & trading assistant for binance-bot.py (agy-native, zero external API keys required)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Ramdan Ruhyatna" }]
+keywords = ["langgraph", "multi-agent", "agy", "antigravity", "binance", "trading-bot"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=0.2.0",
+    "langchain-core>=0.3.0",
+    "langgraph-checkpoint>=2.0.0",
+    "typing-extensions>=4.12.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/ruhyatnar/binance-bot-assistant"
+Repository = "https://github.com/ruhyatnar/binance-bot-assistant"
+Issues = "https://github.com/ruhyatnar/binance-bot-assistant/issues"
+
+[project.optional-dependencies]
+google = ["langchain-google-genai>=2.0.0"]
+openai = ["langchain-openai>=0.2.0"]
+anthropic = ["langchain-anthropic>=0.2.0"]
+all-providers = [
+    "langchain-google-genai>=2.0.0",
+    "langchain-openai>=0.2.0",
+    "langchain-anthropic>=0.2.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+binance-assistant = "binance_bot_assistant.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/binance_bot_assistant"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
