@@ -1,4 +1,4 @@
-.PHONY: format lint test check install-templates
+.PHONY: format lint test check install-templates install-codex-skill
 
 TEST ?= tests
 REPO ?= $(HOME)/binance-bot.py
@@ -19,3 +19,6 @@ check:
 
 install-templates:
 	./scripts/install_agy_templates.sh "$(REPO)"
+
+install-codex-skill:
+	./scripts/install_codex_skill.sh "$(REPO)"

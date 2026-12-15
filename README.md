@@ -14,6 +14,7 @@ Dirancang **agy-native tanpa membutuhkan API key provider eksternal** — secara
 - **Guardrails Keselamatan Trading & Rahasia**: Menjaga independensi `exchange.testnet` vs `risk.paper_trading`, melarang aktivasi `armed_for_live_orders` pada default/test, serta memblokir akses ke `.env`, `keys/`, `config/config.yaml`, dan `data/bot_audit.db`.
 - **Dual Workflow**: Dapat dipakai secara **interaktif langsung di dalam `agy CLI`** (via 6 custom agent + skill `binance-bot-multiagent`) maupun secara **terstruktur lewat CLI LangGraph (`binance-assistant`)** dan **Python API**.
 - **Template Siap Pasang**: Menyertakan salinan portabel `.agents/` beserta skrip instalasi (`scripts/install_agy_templates.sh`) dan skrip verifikasi aman (`verify_bot.sh`).
+- **Siap Digunakan dengan Codex**: Menyertakan `AGENTS.md` untuk repo ini dan skill Codex `binance-bot-codex` untuk repo target, lengkap dengan installer user-scope atau project-scope.
 
 ---
 
@@ -73,6 +74,24 @@ Skrip ini menyalin 6 custom agent (`bot-*.md`) dan skill `binance-bot-multiagent
 # Pasang ke ~/binance-bot.py (atau ganti dengan path repo Anda)
 ./scripts/install_agy_templates.sh ~/binance-bot.py
 ```
+
+### 2a. Pasang Skill Codex (Opsional)
+
+Skill Codex dapat dipasang untuk semua repo milik pengguna atau hanya ke repo target. Installer menjaga file yang sudah ada; gunakan `--force` untuk menyinkronkan file skill dari template terbaru.
+
+```bash
+# Pasang ke profil Codex pengguna: $HOME/.agents/skills/binance-bot-codex
+./scripts/install_codex_skill.sh --user
+
+# Atau pasang sebagai skill project di repo binance-bot.py
+./scripts/install_codex_skill.sh ~/binance-bot.py
+
+# Preview dan sinkronisasi pembaruan
+./scripts/install_codex_skill.sh --dry-run --user
+./scripts/install_codex_skill.sh --force --user
+```
+
+Mulai ulang sesi Codex agar skill baru dimuat. Untuk Codex di repo assistant ini, `AGENTS.md` sudah berlaku otomatis.
 
 ### 3. Verifikasi Kesiapan Environment
 
@@ -171,6 +190,7 @@ make lint               # Cek lint & format dengan ruff
 make test               # Jalankan seluruh unit test (pytest)
 make check              # Jalankan self-check environment (REPO=~/binance-bot.py)
 make install-templates  # Pasang template .agents/ ke REPO (default ~/binance-bot.py)
+make install-codex-skill # Pasang skill Codex project-scope ke REPO
 ```
 
 ---
@@ -181,7 +201,7 @@ make install-templates  # Pasang template .agents/ ke REPO (default ~/binance-bo
 binance_bot_assistant/
 ├── README.md                                  # Ringkasan & quickstart (dokumen ini)
 ├── LICENSE                                    # Lisensi MIT
-├── Makefile                                   # Shortcut format, lint, test, check, install-templates
+├── Makefile                                   # Shortcut format, lint, test, check, dan installer
 ├── pyproject.toml                             # Konfigurasi paket standalone, ruff, dan pytest
 ├── uv.lock                                    # Lockfile dependensi PyPI
 ├── docs/
@@ -190,11 +210,13 @@ binance_bot_assistant/
 │   ├── SAFETY_AND_SECURITY.md                 # Invarian trading, matriks hak akses, & guardrails
 │   └── DEVELOPMENT.md                         # Panduan pengembangan, testing, & troubleshooting
 ├── scripts/
-│   └── install_agy_templates.sh               # Installer template .agents/ ke repo binance-bot.py
+│   ├── install_agy_templates.sh               # Installer custom agent dan skill agy
+│   └── install_codex_skill.sh                 # Installer skill Codex user/project-scope
 ├── templates/
 │   └── .agents/
 │       ├── agents/                            # 6 definisi custom agent agy (bot-*.md)
-│       └── skills/binance-bot-multiagent/     # Skill agy, referensi arsitektur, & verify_bot.sh
+│       ├── skills/binance-bot-multiagent/     # Skill agy, referensi arsitektur, & verify_bot.sh
+│       └── skills/binance-bot-codex/          # Skill Codex, referensi arsitektur, & verify_bot.sh
 ├── src/binance_bot_assistant/
 │   ├── __init__.py                            # Public Python API exports
 │   ├── state.py                               # TypedDict AssistantState & literal types

@@ -95,7 +95,23 @@ cd ~/binance-bot.py && agy agents
 
 ---
 
-## 5. Menguji Melawan Checkout Lokal Monorepo `langgraph` (Opsional)
+## 5. Memasang Skill Codex
+
+Skill Codex tersedia sebagai template terpisah dari skill `agy`:
+
+```bash
+# Instal per-user agar tersedia dari semua repositori
+./scripts/install_codex_skill.sh --user
+
+# Atau instal hanya ke checkout target
+./scripts/install_codex_skill.sh ~/binance-bot.py
+```
+
+Installer menyediakan `--dry-run` untuk preview. File yang sudah ada dilewati secara default; gunakan `--force` untuk memperbarui file skill dari template. Buka ulang sesi Codex setelah pemasangan agar skill terdeteksi. Skill project menggunakan jalur `.agents/skills/binance-bot-codex/`, sedangkan instruksi Codex repo ini berada di `AGENTS.md`.
+
+---
+
+## 6. Menguji Melawan Checkout Lokal Monorepo `langgraph` (Opsional)
 
 Paket ini memakai rilis `langgraph` dari PyPI secara default agar dapat di-clone dan dijalankan secara mandiri. Bila Anda sedang mengembangkan perubahan pada checkout lokal monorepo `langgraph` dan ingin mengujinya bersama paket ini tanpa mengubah `pyproject.toml`, jalankan:
 
@@ -105,7 +121,7 @@ uv pip install -e /path/to/langgraph/libs/checkpoint -e /path/to/langgraph/libs/
 
 ---
 
-## 6. Troubleshooting
+## 7. Troubleshooting
 
 | Gejala | Penyebab Umum | Solusi |
 | :--- | :--- | :--- |
